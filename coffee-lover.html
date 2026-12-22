@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Lover | Freshly Roasted Coffee</title>
+<meta name="claude:search" content="A coffee shop website called Coffee Lover with a drinks menu, gallery, reviews and contact form. Visitors can add coffees to a cart and change quantities. Warm brown, cream and gold café styling.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7efe3;--alt:#ebdcc6;--card:#fffaf2;--ink:#2d1a10;--mute:#705a4b;--dark:#24140c;--cream:#f8ead5;--caramel:#b8722c;--gold:#d4ad62;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a100a;--alt:#22150d;--card:#2e1d12;--ink:#f6e8d4;--mute:#c4ab94;--dark:#100905}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a100a;--alt:#22150d;--card:#2e1d12;--ink:#f6e8d4;--mute:#c4ab94;--dark:#100905}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.1;font-weight:600}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:14px}
+a{color:inherit;text-decoration:none}svg{display:block;max-width:100%}
+section{padding:clamp(64px,9vw,120px) 6%}.alt{background:var(--alt)}
+.lead{color:var(--mute);max-width:56ch;margin-bottom:40px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#24140c;padding:12px 24px;border-radius:99px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0004}.ghost{background:none;color:inherit}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dark);color:var(--cream);display:flex;align-items:center;gap:20px;padding:14px 6%}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:21}
+.logo{font-size:1.45rem;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px}nav a:hover{color:var(--gold)}
+.icon{background:none;border:0;color:inherit;font-size:1.35rem;cursor:pointer;position:relative}
+#count{position:absolute;top:-6px;right:-10px;background:var(--gold);color:#24140c;font:700 .7rem/18px "DM Sans";width:18px;border-radius:9px}
+#burger{display:none}
+.hero{min-height:88vh;background:radial-gradient(circle at 78% 45%,#6b3d20,#24140c 60%);color:var(--cream);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+h1{font-size:clamp(2.7rem,6.5vw,5.6rem);margin-bottom:22px}
+.hero p{max-width:46ch;margin-bottom:32px;font-size:1.1rem;color:#e3ceb3}
+.hero .btn{margin:0 10px 10px 0}.hero>*{animation:rise .9s ease both}
+.hero svg{width:100%;max-width:520px;margin:auto;filter:drop-shadow(0 30px 35px #0009)}
+.steam{animation:steam 3.5s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes steam{50%{opacity:.15;transform:translateY(-12px)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.art{border-radius:200px 200px 24px 24px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #3a1d0a18;transition:.3s}.card:hover{transform:translateY(-6px)}
+.body{padding:22px}.body p{color:var(--mute);min-height:3.3em;margin:6px 0 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font:600 1.35rem Fraunces,serif;color:var(--caramel)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px}
+.why div{border-top:2px solid var(--gold);padding-top:18px}.why span{font-size:2rem}.why p{color:var(--mute)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+figure{position:relative;border-radius:20px;overflow:hidden}figure:first-child{grid-area:span 2/span 2}
+figure:nth-child(4){grid-column:span 2}
+figure svg,figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}figure:hover>:first-child{transform:scale(1.07)}
+figcaption{position:absolute;left:12px;bottom:12px;background:#24140cdd;color:#f8ead5;padding:3px 14px;border-radius:99px;font-size:.85rem}
+.quote{padding:30px}.stars{color:var(--caramel);letter-spacing:3px}
+.who{display:flex;gap:12px;align-items:center;margin-top:20px}
+.who i{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#24140c;display:grid;place-items:center;font:700 1rem "DM Sans"}
+form{display:grid;gap:14px}input,textarea{width:100%;padding:14px 18px;border-radius:16px;border:1px solid #9b7b6066;background:var(--card);color:var(--ink);font:inherit}
+.map{margin-top:24px;height:200px;border-radius:20px;border:2px dashed var(--caramel);display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,transparent 0 30px,#b8722c22 30px 34px)}
+footer{background:var(--dark);color:var(--cream);padding:64px 6% 28px}footer .grid a{display:block}footer .social{display:flex;gap:10px;margin-top:14px}
+.social a{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid!important;place-items:center}
+footer small{display:block;margin-top:40px;opacity:.7}
+#cart{position:fixed;top:0;bottom:0;right:0;width:min(400px,100%);z-index:30;background:var(--card);padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));box-shadow:-20px 0 50px #0006;transform:translateX(110%);visibility:hidden;transition:.35s;display:flex;flex-direction:column;gap:16px}
+#cart.open{transform:none;visibility:visible}#items{flex:1;overflow:auto}
+.item{padding:14px 0;border-bottom:1px solid #9b7b6044}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--caramel);background:none;color:inherit;cursor:pointer;margin:0 6px}
+@media(max-width:850px){.hero,.split{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+#burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);flex-direction:column;padding:20px 6%}nav.open{display:flex}}
+@media(max-width:520px){header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a href="#home" class="logo">☕ Coffee Lover</a>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<button class="icon" id="cartBtn" aria-label="Open cart">🛒<span id="count">0</span></button>
+<a class="btn" href="#menu">Order Now</a>
+<button class="icon" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div><h1>Start Your Day With Perfect Coffee.</h1>
+<p>Small-batch beans, roasted fresh and brewed with care, so your first cup is your best moment of the morning.</p>
+<a class="btn" href="#menu">Explore Menu</a><a class="btn ghost" href="#menu">Order Now</a></div>
+<svg viewBox="0 0 500 500" role="img" aria-label="Latte with rosetta art, seen from above">
+<circle cx="250" cy="260" r="220" fill="#ead9bf"/><circle cx="250" cy="260" r="180" fill="#d9c2a0"/>
+<path d="M375 235h55a35 35 0 010 70h-55" fill="none" stroke="#fff6e8" stroke-width="26"/>
+<circle cx="250" cy="260" r="155" fill="#fff6e8"/><circle cx="250" cy="260" r="132" fill="#a9652d"/>
+<g fill="#f6dfba"><path d="M250 365C150 330 135 235 190 190c5 70 35 80 60 90 25-10 55-20 60-90 55 45 40 140-60 175z"/><path d="M250 270c-60-15-65-55-45-85 8 35 25 40 45 45 20-5 37-10 45-45 20 30 15 70-45 85zM250 215c-55-30-25-75 0-45 25-30 55 15 0 45z"/></g>
+<path d="M250 160v220" stroke="#a9652d" stroke-width="5"/>
+<path class="steam" d="M200 100q-30-30 0-55M260 90q30-35 0-70M320 105q-25-25 0-50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</section>
+
+<section id="about" class="split">
+<div class="art" id="aboutArt"></div>
+<div><h2>A café built around the bean</h2>
+<p class="lead">Coffee Lover began with a simple belief: a good cup deserves patience. We choose high-grade Arabica, roast it in small batches and dial in our grinders every morning.</p>
+<p class="lead">Come for the coffee, stay for the warm wood, soft light and a seat that is yours for as long as you like.</p>
+<a class="btn" href="#contact">Visit the café</a></div>
+</section>
+
+<section id="menu" class="alt"><h2>Our coffee menu</h2><p class="lead">Each glass shows what goes into it, from espresso to foam.</p><div class="grid" id="products"></div></section>
+
+<section><h2>Why choose us</h2><p class="lead">Four things we take care over every day.</p><div class="why">
+<div><span>🫘</span><h3>Premium coffee beans</h3><p>Carefully sourced Arabica, picked ripe and sorted well.</p></div>
+<div><span>👩‍🍳</span><h3>Expert baristas</h3><p>Trained hands for steady shots and silky milk.</p></div>
+<div><span>🔥</span><h3>Freshly roasted coffee</h3><p>Small batches, so beans never sit around.</p></div>
+<div><span>🛋️</span><h3>Cozy atmosphere</h3><p>Quiet corners for work, long tables for friends.</p></div></div></section>
+
+<section id="gallery" class="alt"><h2>From our café</h2><p class="lead">Coffee, sweets, the room and the people behind the counter.</p><div class="gallery" id="shots"></div></section>
+
+<section><h2>What our guests say</h2><p class="lead">Sample reviews. Replace them with your own guests’ words.</p><div class="grid" id="reviews"></div></section>
+
+<section id="contact" class="alt split">
+<div><h2>Come say hello</h2>
+<p>📍 123 Roastery Lane, Your City<br>📞 <a href="tel:+15550123456">+1 555 012 3456</a><br>✉️ <a href="mailto:hello@coffeelover.example">hello@coffeelover.example</a></p>
+<div class="map">📍 Google Maps location<br>(add your map embed here)</div></div>
+<form id="form"><input required placeholder="Your name" aria-label="Your name"><input required type="email" placeholder="Email address" aria-label="Email address"><textarea required rows="5" placeholder="Your message" aria-label="Your message"></textarea><button class="btn">Send message</button><p id="sent" role="status"></p></form>
+</section>
+</main>
+
+<footer><div class="grid">
+<div><div class="logo">☕ Coffee Lover</div><p>Freshly roasted, warmly served.</p><div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="X">𝕏</a></div></div>
+<div><h3>Explore</h3><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<div><h3>Opening hours</h3><p>Monday to Friday: 7am – 9pm<br>Saturday and Sunday: 8am – 10pm</p></div>
+</div><small>© 2026 Coffee Lover. All rights reserved.</small></footer>
+
+<aside id="cart" aria-label="Shopping cart"><div class="row"><h3>Your cart</h3><button class="icon" id="close" aria-label="Close cart">✕</button></div>
+<div id="items"></div><div class="row"><b>Total</b><span class="price" id="total"></span></div><button class="btn" id="checkout">Place order</button><p id="note" role="status"></p></aside>
+
+<script>
+const $=s=>document.querySelector(s);
+// Name, price, description, liquid layers (colour, height) from bottom up
+const E='#3b1d0e',M='#c99a6b',F='#f7e8cf',C='#5a2a18',W='#8a5530';
+const menu=[
+['Espresso',3,'A short, intense shot with a golden crema.',[[E,45],[W,12]]],
+['Cappuccino',4.5,'Equal parts espresso, steamed milk and deep foam.',[[E,45],[M,45],[F,55]]],
+['Latte',4.75,'Espresso with plenty of silky steamed milk.',[[E,35],[M,100],[F,18]]],
+['Americano',3.5,'Espresso lengthened with hot water. Clean and bold.',[[E,50],[W,95]]],
+['Mocha',5,'Chocolate, espresso and milk under soft cream.',[[C,35],[E,35],[M,55],[F,30]]],
+['Iced Coffee',4.25,'Chilled coffee over ice with a splash of milk.',[[W,105],[M,45]]]];
+function glass([name,,,layers],bg='#6b3d20'){
+ let y=210,l=layers.map(([c,h])=>`<rect x="90" y="${y-=h}" width="120" height="${h}" fill="${c}"/>`).join('');
+ let ice=name=='Iced Coffee'?'<g fill="#fff" opacity=".45"><rect x="110" y="70" width="34" height="34" rx="8" transform="rotate(15 127 87)"/><rect x="150" y="95" width="34" height="34" rx="8" transform="rotate(-12 167 112)"/></g><path d="M165 140L195 15" stroke="#d4ad62" stroke-width="7"/>':'';
+ return `<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${name}"><rect width="300" height="240" fill="${bg}"/><ellipse cx="150" cy="213" rx="90" ry="12" fill="#0004"/>${l}${ice}<path d="M90 48V200q0 10 10 10h100q10 0 10-10V48" fill="none" stroke="#fff8" stroke-width="6"/></svg>`;
+}
+$('#products').innerHTML=menu.map((m,i)=>`<article class="card">${glass(m,['#8a5a36','#4a2a18','#a47748'][i%3])}<div class="body"><h3>${m[0]}</h3><p>${m[2]}</p><div class="row"><span class="price">$${m[1].toFixed(2)}</span><button class="btn" data-add="${i}">Add to Cart</button></div></div></article>`).join('');
+
+// Artwork. To use photos instead, replace any entry with '<img src="photo.jpg" alt="..." loading="lazy">'
+const scene=(label,bg,shapes)=>`<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><rect width="300" height="300" fill="${bg}"/>${shapes}</svg>`;
+const barista=scene('Barista pouring coffee','#c59a6d','<circle cx="105" cy="80" r="35" fill="#8a5530"/><path d="M45 300V180q0-55 60-55t60 55v120z" fill="#f7e8cf"/><path d="M70 170h70v130H70z" fill="#3b1d0e"/><path d="M135 165l60 10" stroke="#8a5530" stroke-width="22" stroke-linecap="round"/><path d="M185 145h55l-10 50h-40z" fill="#d4ad62"/><path d="M238 155q25 5 20 75" stroke="#3b1d0e" stroke-width="5" fill="none"/><path d="M225 230h65l-10 50h-45z" fill="#fff6e8"/>');
+const cake=scene('Slice of chocolate cake','#8d4f3a','<ellipse cx="150" cy="220" rx="115" ry="25" fill="#f7e8cf"/><path d="M70 140l150-35v105H70z" fill="#4a2414"/><path d="M70 172l150-20M70 195h150" stroke="#e8c39a" stroke-width="9"/><path d="M70 140l150-35 20 25-150 35z" fill="#b8722c"/><circle cx="175" cy="112" r="16" fill="#a92f35"/>');
+const room=scene('Café interior with hanging lamps','#3b2417','<rect x="55" y="70" width="190" height="130" rx="90" fill="#e9c98f"/><path d="M95 0v80M205 0v80" stroke="#d4ad62" stroke-width="3"/><path d="M70 105l25-30 25 30zM180 105l25-30 25 30z" fill="#d4ad62"/><path d="M0 230h300v70H0z" fill="#8a5530"/><path d="M90 200h120v12H90zM145 212h10v55h-10zM40 170h12v95H40zM40 215h45v10H40zM248 170h12v95h-12zM215 215h45v10h-45z" fill="#190d07"/>');
+$('#aboutArt').innerHTML=barista;
+$('#shots').innerHTML=[[glass(menu[1],'#5a321d'),'Cappuccino'],[cake,'Chocolate cake'],[barista,'Our baristas'],[room,'The café'],[glass(menu[5],'#b78a5c'),'Iced coffee'],[glass(menu[4],'#3b2417'),'Mocha']].map(([a,c])=>`<figure>${a}<figcaption>${c}</figcaption></figure>`).join('');
+
+$('#reviews').innerHTML=[['Amira Khan','The cappuccino is velvety every single time. My favourite morning stop.',5],['Daniel Brooks','Calm room, friendly baristas and beans with real flavour.',5],['Sofia Rossi','Lovely mocha and a great corner table for working.',4]].map(([n,t,s])=>`<article class="card quote"><div class="stars" aria-label="${s} out of 5 stars">${'★'.repeat(s)+'☆'.repeat(5-s)}</div><p>“${t}”</p><div class="who"><i aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</i><b>${n}</b></div></article>`).join('');
+
+let cart={};try{cart=JSON.parse(localStorage.getItem('cl-cart'))||{}}catch(e){}
+function draw(){
+ const rows=Object.entries(cart).filter(([i])=>menu[i]);
+ $('#items').innerHTML=rows.map(([i,q])=>`<div class="item row"><div><b>${menu[i][0]}</b><br>$${(menu[i][1]*q).toFixed(2)}</div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Decrease">−</button>${q}<button data-i="${i}" data-d="1" aria-label="Increase">+</button></div></div>`).join('')||'<p>Your cart is empty. Add a coffee from the menu.</p>';
+ $('#count').textContent=rows.reduce((a,[,q])=>a+q,0);
+ $('#total').textContent='$'+rows.reduce((a,[i,q])=>a+menu[i][1]*q,0).toFixed(2);
+ $('#checkout').disabled=!rows.length;
+ try{localStorage.setItem('cl-cart',JSON.stringify(cart))}catch(e){}
+}
+function change(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<1)delete cart[i];$('#note').textContent='';draw()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.add){change(b.dataset.add,1);b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',1000)}
+ if(b.dataset.d){change(b.dataset.i,+b.dataset.d)}
+ if(b.closest('nav')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false)}
+});
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+$('#cartBtn').onclick=()=>$('#cart').classList.add('open');
+$('#close').onclick=()=>$('#cart').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key=='Escape')$('#cart').classList.remove('open')});
+$('#checkout').onclick=()=>{cart={};draw();$('#note').textContent='Demo order complete. No payment was taken and nothing was sent.'};
+$('#form').onsubmit=e=>{e.preventDefault();e.target.reset();$('#sent').textContent='Demo form: your message was not sent. Connect a form service to receive messages.'};
+draw();
+</script>
+</body>
+</html>
