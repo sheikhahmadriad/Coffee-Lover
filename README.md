@@ -2,10 +2,10 @@
 
 A responsive website for a speciality coffee shop, built with HTML5, CSS3 and vanilla JavaScript.
 
-![Coffee Lover home page](images/screenshot-home.png)
+![Coffee Lover home page](screenshot-home.png)
 
 ## Menu preview
-![Coffee menu section](images/screenshot-menu.png)
+![Coffee menu section](screenshot-menu.png)
 
 ## Features
 - Sticky navigation with a mobile menu
