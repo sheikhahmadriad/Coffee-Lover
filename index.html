@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Lover | Freshly Roasted Coffee</title>
+<meta name="claude:search" content="A coffee shop website called Coffee Lover with a drinks menu, gallery, reviews and contact form. Visitors can add coffees to a cart and change quantities. Warm brown, cream and gold café styling.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<a href="#home" class="logo">☕ Coffee Lover</a>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<button class="icon" id="cartBtn" aria-label="Open cart">🛒<span id="count">0</span></button>
+<a class="btn" href="#menu">Order Now</a>
+<button class="icon" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div><h1>Start Your Day With Perfect Coffee.</h1>
+<p>Small-batch beans, roasted fresh and brewed with care, so your first cup is your best moment of the morning.</p>
+<a class="btn" href="#menu">Explore Menu</a><a class="btn ghost" href="#menu">Order Now</a></div>
+<svg viewBox="0 0 500 500" role="img" aria-label="Latte with rosetta art, seen from above">
+<circle cx="250" cy="260" r="220" fill="#ead9bf"/><circle cx="250" cy="260" r="180" fill="#d9c2a0"/>
+<path d="M375 235h55a35 35 0 010 70h-55" fill="none" stroke="#fff6e8" stroke-width="26"/>
+<circle cx="250" cy="260" r="155" fill="#fff6e8"/><circle cx="250" cy="260" r="132" fill="#a9652d"/>
+<g fill="#f6dfba"><path d="M250 365C150 330 135 235 190 190c5 70 35 80 60 90 25-10 55-20 60-90 55 45 40 140-60 175z"/><path d="M250 270c-60-15-65-55-45-85 8 35 25 40 45 45 20-5 37-10 45-45 20 30 15 70-45 85zM250 215c-55-30-25-75 0-45 25-30 55 15 0 45z"/></g>
+<path d="M250 160v220" stroke="#a9652d" stroke-width="5"/>
+<path class="steam" d="M200 100q-30-30 0-55M260 90q30-35 0-70M320 105q-25-25 0-50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</section>
+
+<section id="about" class="split">
+<div class="art" id="aboutArt"></div>
+<div><h2>A café built around the bean</h2>
+<p class="lead">Coffee Lover began with a simple belief: a good cup deserves patience. We choose high-grade Arabica, roast it in small batches and dial in our grinders every morning.</p>
+<p class="lead">Come for the coffee, stay for the warm wood, soft light and a seat that is yours for as long as you like.</p>
+<a class="btn" href="#contact">Visit the café</a></div>
+</section>
+
+<section id="menu" class="alt"><h2>Our coffee menu</h2><p class="lead">Each glass shows what goes into it, from espresso to foam.</p><div class="grid" id="products"></div></section>
+
+<section><h2>Why choose us</h2><p class="lead">Four things we take care over every day.</p><div class="why">
+<div><span>🫘</span><h3>Premium coffee beans</h3><p>Carefully sourced Arabica, picked ripe and sorted well.</p></div>
+<div><span>👩‍🍳</span><h3>Expert baristas</h3><p>Trained hands for steady shots and silky milk.</p></div>
+<div><span>🔥</span><h3>Freshly roasted coffee</h3><p>Small batches, so beans never sit around.</p></div>
+<div><span>🛋️</span><h3>Cozy atmosphere</h3><p>Quiet corners for work, long tables for friends.</p></div></div></section>
+
+<section id="gallery" class="alt"><h2>From our café</h2><p class="lead">Coffee, sweets, the room and the people behind the counter.</p><div class="gallery" id="shots"></div></section>
+
+<section><h2>What our guests say</h2><p class="lead">Sample reviews. Replace them with your own guests’ words.</p><div class="grid" id="reviews"></div></section>
+
+<section id="contact" class="alt split">
+<div><h2>Come say hello</h2>
+<p>📍 123 Roastery Lane, Your City<br>📞 <a href="tel:+15550123456">+1 555 012 3456</a><br>✉️ <a href="mailto:hello@coffeelover.example">hello@coffeelover.example</a></p>
+<div class="map">📍 Google Maps location<br>(add your map embed here)</div></div>
+<form id="form"><input required placeholder="Your name" aria-label="Your name"><input required type="email" placeholder="Email address" aria-label="Email address"><textarea required rows="5" placeholder="Your message" aria-label="Your message"></textarea><button class="btn">Send message</button><p id="sent" role="status"></p></form>
+</section>
+</main>
+
+<footer><div class="grid">
+<div><div class="logo">☕ Coffee Lover</div><p>Freshly roasted, warmly served.</p><div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="X">𝕏</a></div></div>
+<div><h3>Explore</h3><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<div><h3>Opening hours</h3><p>Monday to Friday: 7am – 9pm<br>Saturday and Sunday: 8am – 10pm</p></div>
+</div><small>© 2026 Coffee Lover. All rights reserved.</small></footer>
+
+<aside id="cart" aria-label="Shopping cart"><div class="row"><h3>Your cart</h3><button class="icon" id="close" aria-label="Close cart">✕</button></div>
+<div id="items"></div><div class="row"><b>Total</b><span class="price" id="total"></span></div><button class="btn" id="checkout">Place order</button><p id="note" role="status"></p></aside>
+
+<script src="js/script.js"></script>
+</body>
+</html>
